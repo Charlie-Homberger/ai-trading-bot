@@ -1,3 +1,57 @@
+# AI ETF Trading Bot
+
+A machine learning trading bot that trades U.S. sector and index ETFs through the Alpaca API. It runs automatically every weekday morning and has been paper trading (simulated money, live market data) since November 2026.
+
+Built by **Charlie Homberger**, Finance & Entrepreneurship student at CU Boulder's Leeds School of Business.
+
+## What it does
+
+1. **Pulls market data** for a watchlist of ETFs from Alpaca.
+2. **Engineers features** from price and volume history.
+3. **Predicts** with an ML model whether each ETF is likely to rise over the next trading period.
+4. **Sizes positions and manages risk** with position limits, stop-losses, and kill switches that halt trading if losses pass a set threshold.
+5. **Places orders** through the Alpaca API, then logs every run.
+
+It runs on a schedule: the first time my laptop is awake between 8 AM and 2 PM on a weekday, the bot runs once and skips days the market is closed.
+
+## How I tested it
+
+- **Walk-forward backtesting:** the model is trained only on past data and tested on the period that follows, so it never "sees the future."
+- **Paper trading:** after backtesting, I ran it live with simulated money to see how it behaves in real market conditions.
+- **Built to be real-money ready:** live trading stays locked until a separate confirmation setting is turned on.
+
+## Results so far (paper trading)
+
+| | |
+|---|---|
+| Period | Nov 17 – Dec 14, 2026 (~4 weeks) |
+| Starting value | $100,000 |
+| Ending value | $99,675 (**−0.3%**) |
+| Best point | about +2.4% (late November) |
+| Worst point | about −2.5% (mid-November) |
+| SPY, same period | [fill in] |
+| Current holdings | DIA, XLE, XLF |
+
+Four weeks is far too short to judge a strategy. I'm continuing to run it and will update these numbers.
+
+## What I learned
+
+- A model that looks great in a backtest can still be flat or negative live. **Overfitting** (tuning until the backtest looks perfect) is the biggest trap.
+- **Risk management matters more than prediction.** Position sizing and stop-losses decide how much a bad day hurts.
+- Automating something to run reliably every day (scheduling, logging, handling closed markets) took as much work as the model.
+
+## Next steps
+
+- Compare results against a simple buy-and-hold SPY benchmark every month
+- Test a 5-day prediction horizon, which is often less noisy than next-day
+- Add features like VIX level, interest rates, and earnings dates
+
+## Tech
+
+Python · Alpaca API · machine learning · YAML config
+
+---
+
 # AI Trading Bot
 
 A machine-learning stock/ETF trading bot for [Alpaca](https://alpaca.markets). It learns from about 6 years of daily price data, predicts each day which ETFs are likely to go up tomorrow, and rebalances the account toward them. Hard risk limits apply to every trade.
