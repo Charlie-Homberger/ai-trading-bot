@@ -1,0 +1,37 @@
+# ============================================================
+#  AI Trading Bot — configuration
+#  Edit this file, not the code.
+# ============================================================
+
+# "paper" = fake money (safe).  "live" = REAL money.
+# Going live also needs:  ALPACA_LIVE_CONFIRM=I_UNDERSTAND  in your env
+# and the --live flag on the command line. All three, or it stays on paper.
+mode: paper
+
+# What the bot is allowed to trade. Liquid ETFs are the safest starting point.
+symbols: [SPY, QQQ, IWM, DIA, XLK, XLF, XLE, XLV]
+
+# ---------------- Model ----------------
+model:
+  history_days: 1500         # how much daily price history to learn from (~6 years)
+  horizon_days: 5            # predict whether price is up N trading days from now
+  retrain_every_days: 20     # backtest: refit the model every N days (walk-forward)
+  min_train_days: 500        # don't trade until the model has this much history
+  buy_threshold: 0.50        # only buy if model says P(up) >= this
+  sell_threshold: 0.42       # exit a position if P(up) drops below this
+
+# ---------------- Risk limits (the important part) ----------------
+risk:
+  max_position_pct: 0.15     # no single symbol above 15% of account equity
+  max_total_exposure: 0.90   # keep at least 10% in cash at all times
+  max_positions: 6           # hold at most 5 symbols at once
+  daily_loss_limit_pct: 0.03 # if the account is down 3% today, stop trading for the day
+  max_drawdown_kill_pct: 0.15 # if equity falls 15% from its peak, halt the bot until you reset it
+  stop_loss_pct: 0.05        # sell a position that is down 5% from entry
+  max_order_value: 5000      # hard cap on any single order, in dollars
+  min_order_value: 25        # skip tiny orders
+
+# ---------------- Backtest ----------------
+backtest:
+  starting_cash: 10000
+  cost_bps: 5                # trading costs + slippage per trade, in basis points (0.05%)
